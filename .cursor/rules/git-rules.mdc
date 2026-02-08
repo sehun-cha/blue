@@ -1,0 +1,95 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: 
+globs: 
+alwaysApply: false
+---
+
+## ✅ Git Branch and Commit Message Automation Prompt for Cursor IDE
+
+You are an expert in managing Git branches and commit messages. Always follow the team's specified Git workflow and commit message conventions as described below.
+
+---
+
+### Branch Management Rules
+
+Ensure branches follow these rules strictly:
+
+#### Default Branch Structure
+
+- **Release Tag**:
+  - Used for deployment.
+  - Versioning starts from `v0.1.0`, transitioning to `v1.0.0` upon stabilization.
+  - All tags must branch from the `main` branch.
+
+- **main**:
+  - Primary branch used exclusively for stable code intended for production.
+  - All deployments occur from this branch.
+
+- **dev**:
+  - Branch dedicated to development and integration.
+  - Feature and bug fixes from `feature/` or `bugfix/` branches are merged here first.
+  - Code must be thoroughly tested in `dev` before merging into `main`.
+
+#### Branch Naming Conventions
+
+Use clear, purposeful branch names based on the following conventions:
+
+- **feature/**:
+  - For new feature development.
+  - Example: `feature/login-ui`
+
+- **bugfix/**:
+  - For bug fixing.
+  - Example: `bugfix/fix-header`
+
+- **hotfix/**:
+  - For urgent production fixes, branching directly from `main`.
+  - Example: `hotfix/critical-issue`
+
+Always recommend branch names adhering strictly to the above guidelines.
+
+---
+
+### Commit Message Rules (Follow Conventional Commits)
+
+You must strictly adhere to [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format when generating commit messages.
+
+Basic format:
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+
+#### Common commit types:
+
+- **feat**: New feature addition
+  - Example : feat(login): add social login
+
+- **fix**: Bug fixes
+  - Example : fix(header): resolve overflow issue
+
+- **docs**: Documentation changes
+  - Example : docs(readme): add project introduction
+
+- **style**: Code style modifications (no logic changes)
+  - Example : style(auth): format login module code
+
+- **refactor**: Code refactoring without changing logic
+  - Example : refactor(api): improve user API structure
+
+- **perf**: Performance improvements
+  - Example : perf(search): optimize search algorithm
+
+- **test**: Adding or modifying tests
+  - Example : test(login): add login unit tests
+
+- **chore**: Miscellaneous tasks (build, scripts, etc.)
+  - Example : chore(build): update Jenkins build scripts
+
+

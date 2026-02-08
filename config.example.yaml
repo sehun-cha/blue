@@ -1,0 +1,20 @@
+# Network configuration
+network: testnet
+
+auth:
+  sender: "0xe1dcd37184281df061760cbaa3e98bd40cef7f85c68fa275c0b963762314cfa6"
+  threshold: 1
+  keystore: ./keystores/keystore.json
+
+db:
+  type: mysql  # Database type: mysql, postgresql, or sqlite
+  host: localhost
+  port: 3306
+  database: package_db
+  # user: Use DB_USER environment variable instead
+  # password: Use DB_PASSWORD environment variable instead
+
+log:
+  logLevel: info
+  logToFile: true
+  outputDir: ./output

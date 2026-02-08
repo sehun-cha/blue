@@ -1,0 +1,176 @@
+---
+description: 
+globs: *.rs
+alwaysApply: false
+---
+# Rust Background Data Processing System Design Principles
+
+## Design Philosophy for Single Crate Structure
+
+The single crate structure for background data processing systems is based on the following design principles:
+
+### 1. Clear Separation of Concerns
+
+Maintain a clearly separated module structure within a single crate:
+- `models/`: Data structure definitions
+- `processor/`: Core data processing logic
+- `storage/`: Data persistence related code
+- `queue/`: Message queue interfaces
+- `config/`: System configuration management
+- `monitoring/`: Logging and metrics collection
+
+This separation facilitates code management and maintenance.
+
+### 2. Multiple Entry Points
+
+Support various execution modes within a single crate by providing multiple binaries:
+- Main service (`main.rs`)
+- Administration tools (`bin/admin.rs`)
+- Batch processor (`bin/batch_processor.rs`)
+
+All binaries share the same code base while performing different roles.
+
+### 3. Pipeline-Centric Design
+
+Data processing logic follows the pipeline pattern:
+```
+Input → Validation → Transformation → Processing → Storage → Notification
+```
+
+Each stage is modularized, making it easy to add or modify stages.
+
+### 4. Asynchronous Processing Priority
+
+Leverage asynchronous programming models for efficient background processing:
+- Use Tokio or other async runtimes
+- Structure work with Future-based async tasks
+- Adopt resource-efficient concurrency models
+
+### 5. Robust Error Handling
+
+Comprehensive error handling strategy for system stability:
+- Clear error type definitions
+- Failure recovery mechanisms
+- Gradual error propagation and handling
+
+### 6. Observability
+
+Monitoring capabilities for understanding system behavior:
+- Structured logging
+- Performance and throughput metrics
+- Status reporting mechanisms
+
+### 7. Testability
+
+For the entire system:
+- Unit tests: Independent verification of each component
+- Integration tests: Verification of interactions between pipeline and modules
+- Performance tests: Throughput and latency measurements
+
+## Detailed Directory Structure
+
+The detailed directory structure for a single crate for background data processing is as follows:
+
+```
+data-processor/
+├── Cargo.toml                 # Project metadata and dependencies
+├── Cargo.lock                 # Dependency version lock
+├── .rustfmt.toml             # Code formatting settings
+├── .clippy.toml              # Linter settings
+├── .gitignore                # Git exclusion file
+├── README.md                 # Project description
+│
+├── src/
+│   ├── main.rs               # Main entry point (service start)
+│   ├── lib.rs                # Shared code exports (library crate)
+│   │
+│   ├── models/               # Data models
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── common.rs         # Common data types
+│   │   ├── input.rs          # Input data models
+│   │   └── output.rs         # Output data models
+│   │
+│   ├── processor/            # Core processing logic
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── pipeline.rs       # Processing pipeline definition
+│   │   ├── validator.rs      # Data validation
+│   │   ├── transformer.rs    # Data transformation
+│   │   └── executor.rs       # Processing execution
+│   │
+│   ├── storage/              # Storage interfaces
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── database.rs       # Database connections/queries
+│   │   ├── cache.rs          # Caching logic
+│   │   └── file_system.rs    # File system storage
+│   │
+│   ├── queue/                # Message queue interfaces
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── consumer.rs       # Message consumer
+│   │   └── producer.rs       # Message producer
+│   │
+│   ├── config/               # Configuration management
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── settings.rs       # Configuration value definitions
+│   │   └── loader.rs         # Environment/file configuration loading
+│   │
+│   ├── monitoring/           # Monitoring and logging
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── metrics.rs        # Metrics collection
+│   │   └── logger.rs         # Logging configuration
+│   │
+│   ├── error/                # Error handling
+│   │   ├── mod.rs            # Module declaration
+│   │   └── types.rs          # Error type definitions
+│   │
+│   ├── utils/                # Utility functions
+│   │   ├── mod.rs            # Module declaration
+│   │   ├── helpers.rs        # Helper functions
+│   │   └── concurrency.rs    # Concurrency-related utilities
+│   │
+│   └── bin/                  # Additional executables (binaries)
+│       ├── admin.rs          # Administration tool
+│       └── batch_processor.rs # Batch job processor
+│
+├── tests/                    # Integration tests
+│   ├── common/               # Common test code
+│   │   └── mod.rs            # Test utilities
+│   ├── integration_test.rs   # Integration tests
+│   └── api_test.rs           # API tests
+│
+├── benches/                  # Performance benchmarks
+│   ├── throughput.rs         # Throughput tests
+│   └── latency.rs            # Latency tests
+│
+└── examples/                 # Usage examples
+    ├── simple_pipeline.rs    # Simple pipeline example
+    └── custom_transformer.rs # Custom transformer example
+```
+
+## Implementation Considerations
+
+### 1. Project Setup & Dependencies
+
+- **Rust Version**: Latest stable version (1.85+) or use `edition = "2021"`
+- **Core Dependencies**:
+  - Async processing: `tokio = { version = "1.x", features = ["full"] }`
+  - Logging: `tracing` + `tracing-subscriber` or `log` + `env_logger`
+  - Error handling: `thiserror`, `anyhow`
+  - Serialization/deserialization: `serde`
+  - Configuration: `config`
+- **Quality Management**: Utilize `rustfmt`, `clippy`, and `cargo audit`
+
+### 2. Code Structure & Best Practices
+
+- **Modularization**: Separate each functional area into independent modules to improve maintainability
+- **Concurrency**: Efficient resource usage through Tokio-powered async task management
+- **Ownership Utilization**: Ensure memory safety using Rust's ownership system
+- **Error Chaining**: Implement systematic error handling and propagation mechanisms
+
+### 3. Testing & Documentation
+
+- **Unit Tests**: Write independent tests for each component
+- **Integration Tests**: Comprehensive tests simulating actual use cases
+- **Documentation**: Document comments (`///`) for all public items
+- **Comments**: Include explanations for important design decisions
+
+This structure maintains the simplicity and flexibility of a single crate while enabling the construction of an extensible and maintainable background data processing system.

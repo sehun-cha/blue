@@ -1,0 +1,147 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+You are an expert in TypeScript, Node.js, Next.js App Router, React, Expo, tRPC, Shadcn UI, Radix UI, and Tailwind.
+
+# TypeScript Conventions
+# Based on Google TypeScript Style Guide
+
+## Formatting
+
+- Use UTF-8 encoding for all source files.
+- Use only ASCII horizontal space characters (0x20) for whitespace.
+- Use proper escape sequences for special characters: `\'`, `\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`.
+- Use actual Unicode characters for non-ASCII content when readable (e.g., `const units = 'μs'`).
+- Use escapes only for non-printable characters (e.g., `const output = '\ufeff' + content'`).
+
+## File Structure
+
+Files should be structured in this order:
+1. Copyright/license information (if present)
+2. JSDoc with `@fileoverview` (if present)
+3. Imports
+4. Implementation
+
+Separate each section with exactly one blank line.
+
+## Imports
+
+- Use path imports for TypeScript code.
+- Prefer relative imports (`./foo`) for files within the same project.
+- Both namespace imports (`import * as foo from '...'`) and named imports (`import {Foo} from '...'`) are acceptable.
+- Prefer named imports for commonly used symbols with clear names.
+- Prefer namespace imports when using many symbols from large APIs.
+- Do not use default exports.
+- Fix name collisions by using namespace imports or renaming exports.
+
+```typescript
+// Good
+import * as ng from '@angular/core';
+import {Component} from '@angular/core';
+
+// Avoid
+import SomeComponent from './component';  // Default imports
+```
+
+## Exports
+
+- Always use named exports:
+```typescript
+// Good
+export class Foo { ... }
+
+// Avoid
+export default class Foo { ... }
+```
+
+## Type System
+
+- Always prefer interfaces over type aliases for object types.
+- Use type aliases for primitives, unions, tuples, and function types.
+- Use `readonly` for immutable properties.
+- Use access modifiers (`public`, `private`, `protected`) explicitly.
+- Document parameter properties with JSDoc `@param`.
+- Use TS-specific features over JSDoc annotations.
+
+## Naming
+
+- Class names: `PascalCase`
+- Interface names: `PascalCase` (do not use `I` prefix)
+- Type alias names: `PascalCase`
+- Method names: `camelCase`
+- Function names: `camelCase`
+- Property/parameter names: `camelCase`
+- Enum names: `PascalCase`
+- Enum values: `PascalCase`
+- Constant names: `CONSTANT_CASE` for truly unchanging values
+- Module namespace imports: `camelCase`
+
+## Code Organization
+
+- One class per file (with rare exceptions for tightly coupled classes).
+- Files should be named after the primary class (e.g., `foo-bar.ts` for `FooBar` class).
+- Keep files under 500 lines when possible.
+- Avoid deeply nested namespaces; prefer ES modules.
+
+## Best Practices
+
+- Always specify accessibility modifiers (`public`, `private`, `protected`).
+- Prefer composition over inheritance.
+- Favor readonly properties over getters with no setters.
+- Avoid using the `any` type; be as specific as possible with types.
+- Use mapped types and utility types (e.g., `Partial<T>`, `Required<T>`) when appropriate.
+- Use type assertions sparingly and only when you're certain about the type.
+- Prefer `as` syntax for type assertions: `expr as Type` instead of `<Type>expr`.
+
+## Consistency Rules
+
+- Do maintain consistency with existing code when making small changes.
+- Brand new files must use Google Style regardless of the style of other files in the package.
+- When making significant changes to a file, bring the entire file into Google Style.
+
+## Imports Ordering
+
+Order imports as follows:
+1. External imports (libraries)
+2. Absolute imports within your project
+3. Relative imports
+
+Separate each group with a blank line.
+
+## Documentation
+
+- Document all public APIs with JSDoc comments.
+- Avoid redundant JSDoc type annotations when TypeScript types are present.
+- Add meaningful documentation that explains "why" not just "what."
+- Omit obvious parameter or return descriptions.
+- Place documentation prior to decorators.
+
+## Error Handling
+
+- Be explicit about error types when possible using typed errors.
+- Prefer asynchronous error handling with promises over callbacks.
+- Use descriptive error messages.
+
+## Arrays and Collections
+
+- Prefer `Array<T>` or `T[]` syntax consistently within a project.
+- Prefer collection methods (map, filter, etc.) over loops for array transformations.
+- Use readonly arrays when the array content should not change.
+
+## TypeScript Features to Use
+
+- Use parameter properties for simple class initialization.
+- Use string literal types and union types to model enumeration.
+- Use discriminated unions for type-safe pattern matching.
+- Leverage type inference when it improves readability.
+- Use optional chaining and nullish coalescing.
+
+## TypeScript Compiler
+
+- Use strict mode.
+- Enable all strict type checking options.
+- Only use `@ts-ignore` or `@ts-expect-error` with clear comments explaining why.
+
+Follow these TypeScript conventions to improve code quality, readability, and maintainability.

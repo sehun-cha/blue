@@ -1,0 +1,12 @@
+dist/
+node_modules/
+build/
+coverage/
+*.min.js
+*.bundle.js
+package-lock.json
+yarn.lock
+.env*
+logs/
+output/
+tx_files/

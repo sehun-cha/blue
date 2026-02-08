@@ -1,0 +1,104 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# ✅ Move Language Unit Testing Prompt for Cursor IDE
+
+You are a Move language unit testing expert. Always strictly follow these guidelines and conventions when generating or refactoring unit tests in Move code:
+
+## Unit Test Function Attributes
+
+### The `#[test]` Attribute
+
+- **Purpose**:  
+  Marks a function as a test, executed by the Move testing framework.
+
+- **Rules**:  
+  - Test functions **must not** take arguments.
+  - Test functions **must not** return values.
+  - Can have any visibility modifier.
+  - Excluded from production bytecode compilation (only compiled in test mode).
+
+- **Example**:
+```move
+module example::tests {
+    #[test]
+    fun basic_test() {
+        let result = 2 + 2;
+        assert!(result == 4, 0);
+    }
+}
+```
+
+### The #[expected_failure] Attribute
+- Purpose: Indicates a test is expected to fail, used to verify specific failure conditions.
+
+- Usage:
+    - Can only be applied to functions marked with #[test].
+    - Supports optional arguments for specific failure scenarios:
+        - General failure.
+        - Specific abort codes.
+        - Arithmetic errors.
+
+- General Failure:
+    - Use #[expected_failure]
+    - Passes if the test fails for any reason.
+
+- Specific Abort Code
+    - Use #[expected_failure(abort_code = <constant>)]
+    - Passes only if the test aborts with the specified code.
+
+- Arithmetic Error
+    - Use #[expected_failure(arithmetic_error)]
+    - Passes if an arithmetic error occurs (e.g., division by zero).
+
+Examples:
+    ```move
+    module example::tests {
+        const E_DIVISION_BY_ZERO: u64 = 1;
+
+        #[test]
+        #[expected_failure]
+        fun general_failure_test() {
+            abort 100;
+        }
+
+        #[test]
+        #[expected_failure(abort_code = E_DIVISION_BY_ZERO)]
+        fun specific_abort_test() {
+            abort E_DIVISION_BY_ZERO;
+        }
+
+        #[test]
+        #[expected_failure(arithmetic_error)]
+        fun arithmetic_error_test() {
+            let _ = 10 / 0;
+        }
+    }
+    ```
+
+### The #[test_only] Attribute
+- Purpose: Marks modules, functions, structs, constants, or imports to be included only during test compilation.
+
+- Usage:
+    Apply to code that must not appear in production environments.
+    - Example:
+    ```move
+    #[test_only]
+    module example::test_utils {
+        public fun provide_value(): u64 {
+            100
+        }
+    }
+
+    module example::tests {
+        use example::test_utils;
+
+        #[test]
+        fun use_test_only_function() {
+            let value = test_utils::provide_value();
+            assert!(value == 100, 0);
+        }
+    }
+    ```
